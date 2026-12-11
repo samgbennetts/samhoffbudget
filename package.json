@@ -1,0 +1,16 @@
+{
+  "name": "samhoffbudget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared household budget app for Sam and Sarah, on Cloudflare Workers + D1 + Workers AI",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:schema": "wrangler d1 execute samhoffbudget --remote --file=schema.sql",
+    "test": "node --no-warnings --test test/api.test.mjs test/bank.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  },
+  "type": "module"
+}

@@ -1,0 +1,35 @@
+{
+  // SamHoffBudget — Cloudflare Worker config
+  "name": "samhoffbudget",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // The app's screens (HTML/CSS/JS). /api/* is handled by the Worker first.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Database (already created in your Cloudflare account)
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "samhoffbudget",
+      "database_id": "59a884ee-eee4-466a-9be3-9472608e5b2e"
+    }
+  ],
+
+  // Workers AI — reads and translates receipt photos
+  "ai": { "binding": "AI" },
+
+  // Bank sync runs every morning at 06:15 Slovak winter time (05:15 UTC)
+  "triggers": { "crons": ["15 5 * * *"] },
+
+  "vars": {
+    "RECEIPT_MODEL": "@cf/meta/llama-3.2-11b-vision-instruct"
+  }
+  // Secrets (set in the dashboard, never in this file): SETUP_CODE, EB_APP_ID, EB_PRIVATE_KEY
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SamHoffBudget</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SamHoffBudget">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/home" class="brand"><img src="/icon.svg" alt="" width="28" height="28"> SamHoffBudget</a>
+    <a href="#/settings" class="iconbtn" id="settingsLink" aria-label="Settings" hidden>⚙️</a>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabbar" id="tabbar" hidden>
+    <a href="#/home" data-tab="home"><span>🏠</span>Home</a>
+    <a href="#/entries" data-tab="entries"><span>📒</span>Entries</a>
+    <a href="#/add" data-tab="add" class="addtab"><span>＋</span>Add</a>
+    <a href="#/bills" data-tab="bills"><span>📅</span>Bills</a>
+    <a href="#/reports" data-tab="reports"><span>📊</span>Reports</a>
+  </nav>
+
+  <div id="toast" role="status"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
